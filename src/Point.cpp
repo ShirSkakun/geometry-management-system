@@ -73,7 +73,7 @@ bool Point::operator==(const Point& other) const//returns true if and only if th
 {
 	// Purpose: Equality operator overload. Compares this point with another to check if both their x and y coordinates are exactly identical.
 	// Input: other (const Point&) - The Point object to compare against.
-	if (this->m_x == other.m_x and this->m_y == other.m_y)
+	if (this->m_x == other.m_x && this->m_y == other.m_y)
 		return true;
 	return false;
 }

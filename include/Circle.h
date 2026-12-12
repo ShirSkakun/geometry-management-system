@@ -6,6 +6,7 @@
 class Circle : public Shape
 {
 public:
+	std::unique_ptr<Shape> clone() const override;
 	Circle(double r = 1, const char* sn = "noName");		//create a circle with radius=1, name=sn and center=(0,0)
 	Circle(const Circle& other);							//copy constructor
 	virtual ~Circle();										//destructor
@@ -15,8 +16,8 @@ public:
 	void setRadius(double r);								//set the radius
 
 public:
-	virtual int calcArea() const;							//returns the circle's area (rounded to int)
-	virtual int calcPerimeter() const;						//returns the circle's Perimeter (rounded to int)
+	int calcArea() const override;							//returns the circle's area (rounded to int)
+	int calcPerimeter() const override;						//returns the circle's Perimeter (rounded to int)
 
 public:
 	friend Circle operator+(int r, const Circle& other);	//returns a new Circle with added radius

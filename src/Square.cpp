@@ -36,3 +36,8 @@ void Square::shiftY(int y)
 	// Input: y (int) - The amount of units to shift along the Y axis.
 	this->setCenter(Point(this->getCenter().getX(), this->getCenter().getY() + y));
 }
+
+std::unique_ptr<Shape> Square::clone() const
+{
+    return std::make_unique<Square>(*this);
+}

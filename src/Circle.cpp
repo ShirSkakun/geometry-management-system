@@ -86,3 +86,7 @@ const Circle& Circle::operator=(const char* name)
 	this->setName(name);
 	return *this;
 }
+std::unique_ptr<Shape> Circle::clone() const
+{
+    return std::make_unique<Circle>(*this);
+}

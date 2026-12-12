@@ -6,6 +6,7 @@
 class Square : public Quad
 {
 public:
+	std::unique_ptr<Shape> clone() const override;
 	Square(double up = 0, double down = 0, double right = 0, double left = 0, const char* sn = "noName");
 	//constructor. center point = (0,0), name=sn
 	virtual ~Square();			//destructor

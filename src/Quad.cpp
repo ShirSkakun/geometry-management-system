@@ -53,3 +53,8 @@ int Quad::calcPerimeter() const
 	// Input: None.
 	return this->m_up + this->m_down + this->m_left + this->m_right;
 }
+
+std::unique_ptr<Shape> Quad::clone() const
+{
+    return std::make_unique<Quad>(*this);
+}

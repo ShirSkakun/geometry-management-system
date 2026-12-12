@@ -2,7 +2,9 @@
 #define SHAPE_H
 
 #include "Point.h"
-#include <string.h>
+#include <cstring>
+#include <memory>
+#include <string>
 #include <typeinfo>
 
 class Shape
@@ -24,6 +26,7 @@ public:
 	const Shape& operator=(const Shape& other);		//operator=
 
 public:
+	virtual std::unique_ptr<Shape> clone() const = 0;
 	virtual int calcArea() const = 0;					//returns the shape's area (rounded to int)
 	virtual int calcPerimeter() const = 0;				//returns the shape's Perimeter (rounded to int)
 
@@ -31,7 +34,7 @@ protected:
 	Point		m_centerPoint;
 
 private:
-	char* m_shapeName;
+	std::string m_shapeName;
 	static int	s_totalNumOfShapes;
 };
 

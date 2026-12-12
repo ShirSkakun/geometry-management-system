@@ -11,6 +11,7 @@ class Point
 public:
 	Point(int x = 0, int y = 0);
 	Point(const Point& other);
+	Point& operator=(const Point&) = default;
 	~Point();
 
 public:
@@ -19,7 +20,7 @@ public:
 	void setX(int x);										//sets the x
 	void setY(int y);										//sets the y
 	void setPoint(int x, int y);							//sets the x and y
-	void setPoint(const Point& other);					//sets the point with other values
+	void setPoint(const Point& other);
 
 public:
 	bool operator==(const Point& other) const;			//returns true if and only if the two points are equal

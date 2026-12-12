@@ -7,14 +7,20 @@ int main()
 {
 	allShapes shapes;
 
-	Circle* c1 = new Circle(3, "myCircle");
-	Circle* c2 = new Circle(2, "yourCircle");
+	Circle c1Value(3, "myCircle");
+	Circle* c1 = &c1Value;
+	Circle c2Value(2, "yourCircle");
+	Circle* c2 = &c2Value;
 
-	Square* s1 = new Square(1, 1, 1, 1, "mySquare");
-	Square* s2 = new Square(2, 2, 2, 2, "yourSquare");
+	Square s1Value(1, 1, 1, 1, "mySquare");
+	Square* s1 = &s1Value;
+	Square s2Value(2, 2, 2, 2, "yourSquare");
+	Square* s2 = &s2Value;
 
-	Quad* q1 = new Quad(2, 2, 2, 2, "myQuad");
-	Quad* q2 = new Quad(4, 3, 4, 3, "yourQuad");
+	Quad q1Value(2, 2, 2, 2, "myQuad");
+	Quad* q1 = &q1Value;
+	Quad q2Value(4, 3, 4, 3, "yourQuad");
+	Quad* q2 = &q2Value;
 
 	if (Shape::numOfShapes() != 6)
 		cout << "Error with numOfShapes = 6 (-3)" << endl;
@@ -101,7 +107,8 @@ int main()
 		cout << "Error with operator =const char* in class Shape (-3)" << endl;
 
 
-	Quad* newQ = new Quad;
+	Quad newQValue;
+	Quad* newQ = &newQValue;
 	shapes += newQ;
 
 	if (shapes.getSize() != 4)

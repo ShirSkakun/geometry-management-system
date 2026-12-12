@@ -1,3 +1,6 @@
+#include <iostream>
+using std::cout;
+using std::endl;
 #include "allShapes.h"
 #include "Circle.h"
 #include "Square.h"

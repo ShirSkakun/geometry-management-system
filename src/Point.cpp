@@ -8,11 +8,7 @@
  * of geometric centers.
  */
 
-#pragma warning(disable : 4996)
-#include <iostream>
-using namespace std;
 #include "Point.h"
-#include <string.h>
 
 Point::Point(int x, int y)
 {

@@ -5,16 +5,15 @@
  * It routes its dimensions to the Quad constructor and implements specific
  * shifting operations for its coordinate center.
  */
-#pragma warning(disable : 4996)
-#include <iostream>
-using namespace std;
 #include "Square.h"
-#include <string.h>
+#include <stdexcept>
 
 Square::Square(double up, double down, double right, double left, const char* sn) :Quad(up, down, right, left, sn)
 {
 	// Purpose: Constructor for the Square class. Routes parameters directly to the base Quad constructor.
 	// Input: up, down, right, left (double) - Rib lengths. sn (const char*) - Shape name.
+    if (up != down || up != right || up != left)
+        throw std::invalid_argument("Square requires four equal sides");
 }
 
 Square::~Square()

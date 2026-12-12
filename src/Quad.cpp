@@ -7,21 +7,18 @@
  * functions to provide specific calculations for the quad's area and perimeter
  * based on its dimensions.
  */
-#pragma warning(disable : 4996)
-#include <iostream>
-using namespace std;
 #include "Quad.h"
-#include <string.h>
+#include "GeometryValidation.h"
 
 
 Quad::Quad(double up, double down, double right, double left, const char* sn):Shape(sn)
 {
 	// Purpose: Constructor for the Quad class. Initializes the four ribs and passes the shape's name to the base Shape constructor.
 	// Input: up (double) - Length of the top rib. down (double) - Length of the bottom rib. right (double) - Length of the right rib. left (double) - Length of the left rib. sn (const char*) - The name of the quad.
-	this->m_up = up;
-	this->m_down = down;
-	this->m_right = right;
-	this->m_left = left;
+	this->m_up = geometry_detail::dimension(up);
+	this->m_down = geometry_detail::dimension(down);
+	this->m_right = geometry_detail::dimension(right);
+	this->m_left = geometry_detail::dimension(left);
 }
 	
 Quad::Quad(const Quad& other):Shape(other)
@@ -45,13 +42,13 @@ int Quad::calcArea() const
 {
 	// Purpose: Calculates and returns the area of the quadrilateral (right rib multiplied by up rib).
 	// Input: None.
-	return (this->m_up * this->m_right);
+	return geometry_detail::metric(this->m_up * this->m_right);
 }
 int Quad::calcPerimeter() const
 {
 	// Purpose: Calculates and returns the perimeter of the quadrilateral (the sum of all four ribs).
 	// Input: None.
-	return this->m_up + this->m_down + this->m_left + this->m_right;
+	return geometry_detail::metric(this->m_up + this->m_down + this->m_left + this->m_right);
 }
 
 std::unique_ptr<Shape> Quad::clone() const

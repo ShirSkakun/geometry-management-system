@@ -1,23 +1,11 @@
-/*
- *
- * Class: Quad
- * Description: A concrete derived class inheriting from Shape that represents
- * a quadrilateral geometry. It extends the base shape by managing four distinct
- * rib lengths (up, down, right, left) and implements the inherited pure virtual
- * functions to provide specific calculations for the quad's area and perimeter
- * based on its dimensions.
- */
-#pragma warning(disable : 4996)
-#include <iostream>
-using namespace std;
 #include "Circle.h"
-#include <string.h>
+#include "GeometryValidation.h"
 
 Circle::Circle(double r, const char* sn) :Shape(sn)
 {
 	// Purpose: Constructor for the Circle class. Initializes the radius and invokes the base Shape constructor to set the name.
 	// Input: r (double) - The radius value of the circle. sn (const char*) - The name of the circle.
-	this->m_radius = r;
+	this->m_radius = geometry_detail::dimension(r);
 }
 Circle::Circle(const Circle& other):Shape(other)						
 {
@@ -41,20 +29,20 @@ void Circle::setRadius(double r)
 {
 	// Purpose: Sets a new radius for the circle.
 	// Input: r (double) - The new radius value to assign.
-	this->m_radius = r;
+	this->m_radius = geometry_detail::dimension(r);
 }
 
 int Circle::calcArea() const
 {
 	// Purpose: Calculates and returns the area of the circle using the global PI constant (PI * r^2).
 	// Input: None.
-	return int(PI * this->m_radius * this->m_radius);
+	return geometry_detail::metric(PI * this->m_radius * this->m_radius);
 }
 int Circle::calcPerimeter() const
 {
 	// Purpose: Calculates and returns the perimeter/circumference of the circle using the global PI constant (2 * PI * r).
 	// Input: None.
-	return int(PI * 2 * this->m_radius);
+	return geometry_detail::metric(PI * 2 * this->m_radius);
 }
 
 Circle operator+(int r, const Circle& other)
